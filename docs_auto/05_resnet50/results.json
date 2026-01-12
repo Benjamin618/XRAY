@@ -1,0 +1,105 @@
+{
+  "notebook": "05_ResNet50",
+  "timestamp": "2025-12-06T19:59:34.006905",
+  "sections": [
+    {
+      "type": "text",
+      "title": "1.0 Introduction",
+      "content": "\n## ResNet50 - Transfer Learning\n\nLe **Transfer Learning** permet d'exploiter les features apprises sur ImageNet (14M images) pour notre tache de classification medicale.\n\n### Pourquoi ResNet50 ?\n\n1. **Skip connections** : Resout le probleme de gradient vanishing\n2. **Pre-entraine** : Features generiques deja apprises (edges, textures, formes)\n3. **Litterature** : Performances prouvees sur X-ray COVID-19 (~94%, Wang et al. 2020)\n\n### Strategie en 2 Phases\n\n**Phase 1 : Feature Extraction**\n- Geler ResNet50 (backbone)\n- Entrainer seulement le classifier\n- Learning rate eleve (1e-3)\n\n**Phase 2 : Fine-tuning**\n- Degeler les dernieres couches\n- Affiner tout le reseau\n- Learning rate reduit (1e-4)\n\n### Objectif\n\nAtteindre **~94%** d'accuracy (valeur attendue selon litterature).\n"
+    },
+    {
+      "type": "text",
+      "title": "9.0 Synthese",
+      "content": "\n## Synthese - ResNet50 (Images Brutes)\n\n### Resultats\n\n| Metrique | Valeur | Attendu | Delta | Statut |\n|----------|--------|---------|-------|--------|\n| Test Accuracy | 95.07% | 94.0% | +1.07% | conforme aux attentes |\n| Validation Accuracy | 95.17% | - | - | - |\n| F1-score (macro) | 95.97% | - | - | - |\n\n### Source Reference\n\nLitterature COVID-19 X-Ray: ResNet50 atteint 93-96% (Wang et al., 2020)\n\n### Architecture\n\n- **Backbone** : ResNet50 pre-entraine ImageNet\n- **Strategie** : 2 phases (feature extraction puis fine-tuning)\n- **Regularisation** : Dropout + Class weights\n\n### Comparaison avec Autres Modeles\n\n| Modele | Test Accuracy |\n|--------|---------------|\n| Random Forest | ~80% |\n| SVM | ~80% |\n| CNN Custom | ~82% |\n| **ResNet50** | **95.07%** |\n\nResNet50 apporte une amelioration significative de **+12-14 points** par rapport aux approches classiques.\n\n### Prochaines Etapes\n\n1. **05b_ResNet50_Masked** : Validation biais avec images masquees\n2. **06_GradCAM** : Interpretabilite et visualisation des zones d'attention\n"
+    }
+  ],
+  "metrics": {
+    "total_images": {
+      "value": 21105,
+      "unit": "",
+      "description": "",
+      "timestamp": "2025-12-06T19:59:51.398234"
+    },
+    "train_images": {
+      "value": 14773,
+      "unit": "",
+      "description": "",
+      "timestamp": "2025-12-06T19:59:51.399233"
+    },
+    "test_images": {
+      "value": 3166,
+      "unit": "",
+      "description": "",
+      "timestamp": "2025-12-06T19:59:51.400233"
+    },
+    "accuracy_test": {
+      "value": 95.0726468730259,
+      "unit": "%",
+      "description": "Resultat conforme aux attentes (+1.1% vs 94.0% attendu)",
+      "expected": 94.0,
+      "tolerance": 3.0,
+      "delta": 1.072646873025903,
+      "status": "success",
+      "within_tolerance": true,
+      "source": "Litterature COVID-19 X-Ray: ResNet50 atteint 93-96% (Wang et al., 2020)",
+      "model": "RESNET50",
+      "timestamp": "2025-12-06T21:10:07.152647"
+    },
+    "f1_macro": {
+      "value": 95.97351687463359,
+      "unit": "%",
+      "description": "Resultat conforme aux attentes (+3.0% vs 93.0% attendu)",
+      "expected": 93.0,
+      "tolerance": 3.0,
+      "delta": 2.9735168746335887,
+      "status": "success",
+      "within_tolerance": true,
+      "source": "F1 macro proche de l'accuracy pour modeles performants",
+      "model": "RESNET50",
+      "timestamp": "2025-12-06T21:10:07.156472"
+    },
+    "f1_weighted": {
+      "value": "95.05",
+      "unit": "%",
+      "description": "",
+      "timestamp": "2025-12-06T21:10:07.159583"
+    },
+    "precision_macro": {
+      "value": "95.08",
+      "unit": "%",
+      "description": "",
+      "timestamp": "2025-12-06T21:10:07.161697"
+    },
+    "recall_macro": {
+      "value": "95.07",
+      "unit": "%",
+      "description": "",
+      "timestamp": "2025-12-06T21:10:07.163501"
+    },
+    "accuracy_val": {
+      "value": "95.17",
+      "unit": "%",
+      "description": "",
+      "timestamp": "2025-12-06T21:10:07.165165"
+    },
+    "epochs": {
+      "value": 25,
+      "unit": "",
+      "description": "",
+      "timestamp": "2025-12-06T21:10:07.166280"
+    }
+  },
+  "figures": [
+    {
+      "path": "figures\\05_resnet50\\learning_curves.png",
+      "title": "Courbes d'Apprentissage ResNet50",
+      "description": "Evolution loss/accuracy - Phase 1 (feature extraction) puis Phase 2 (fine-tuning)"
+    },
+    {
+      "path": "figures\\05_resnet50\\confusion_matrix.png",
+      "title": "ResNet50 Confusion Matrix",
+      "description": "Matrice de confusion ResNet50 (accuracy: 95.07%)"
+    }
+  ],
+  "comparisons": []
+}

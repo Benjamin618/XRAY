@@ -1,0 +1,19 @@
+{
+  "total_images": 3166,
+  "masks_found": 3166,
+  "scenarios": {
+    "A_brut_brut": {
+      "accuracy": 93.30385344283006,
+      "errors": 212
+    },
+    "B_masked_masked": {
+      "accuracy": 82.34365129500948,
+      "errors": 559
+    },
+    "C_masked_brut": {
+      "accuracy": 36.039166140240056,
+      "errors": 2025
+    }
+  },
+  "total_errors_analyzed": 2215
+}

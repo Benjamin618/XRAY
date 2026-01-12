@@ -1,0 +1,116 @@
+{
+  "notebook": "05b_ResNet50_Masked",
+  "timestamp": "2025-12-06T21:31:41.929726",
+  "sections": [
+    {
+      "type": "text",
+      "title": "1.0 Introduction",
+      "content": "\n## ResNet50 MASQUE - Validation Biais\n\n### Objectif\n\nVerifier que notre modele ResNet50 detecte les **vraies pathologies pulmonaires** et non des **artefacts lies a l'equipement medical** (marqueurs, texte, cables, etc.).\n\n### Methodologie\n\n1. **Images masquees** : On utilise les masques de segmentation pour isoler uniquement les poumons\n2. **Entrainement identique** : Meme architecture, memes hyperparametres\n3. **Comparaison** : Calcul du Delta (brut - masque)\n\n### Interpretation du Delta\n\n| Delta | Interpretation |\n|-------|----------------|\n| < 3% | ✅ Modele robuste - detecte vraies pathologies |\n| 3-5% | ⚠️ Sensibilite moderee aux artefacts |\n| > 5% | ❌ Modele utilise artefacts equipement |\n\n### Attendu\n\nPour ResNet50, on attend un Delta < 3% (modele robuste selon litterature).\n"
+    },
+    {
+      "type": "text",
+      "title": "8.0 Validation 3 Scenarios",
+      "content": "\n## Matrice de Validation Complete\n\n| Scenario | Apprentissage | Test | Accuracy | Interpretation |\n|----------|---------------|------|----------|----------------|\n| A | Brut | Brut | 95.07% | Performance classique |\n| B | Masque | Masque | 92.51% | Performance poumons isoles |\n| C | Masque | Brut | 48.29% | Generalisation au reel |\n\n### Analyse\n\n**Delta A-B = -2.56%** : Le modele brut utilise-t-il des artefacts ?\n- Si < 3% : Non, modele robuste\n- Si > 5% : Oui, biais detecte\n\n**Delta C-A = -46.78%** : Le modele \"propre\" generalise-t-il ?\n- Si proche de 0% : Oui, il a appris les vraies pathologies\n- Si negatif : Il est perturbe par les artefacts qu'il n'a jamais vus\n\n### Conclusion ResNet50\n\nLe modele masque a du mal a generaliser aux images brutes\n\nResNet50 montre un delta A-B de -2.56%, ce qui confirme sa robustesse face aux artefacts.\n"
+    },
+    {
+      "type": "alert",
+      "title": "Validation Biais",
+      "level": "success",
+      "message": "Delta = -2.56% (< 3%) : modele robuste, detecte vraies pathologies"
+    },
+    {
+      "type": "text",
+      "title": "9.0 Synthese",
+      "content": "\n## Synthese - Validation Biais ResNet50\n\n### Resultats\n\n| Version | Accuracy | Delta |\n|---------|----------|-------|\n| Images Brutes | 95.07% | - |\n| Images Masquees | 92.51% | -2.56% |\n\n### Interpretation\n\n**Delta = -2.56%** → **✅ ROBUSTE - Le modele detecte les vraies pathologies**\n\n### Criteres de Robustesse\n\n| Seuil | Interpretation |\n|-------|----------------|\n| Delta < 3% | ✅ Modele robuste |\n| 3% < Delta < 5% | ⚠️ Sensibilite moderee |\n| Delta > 5% | ❌ Biais detecte |\n\n### Conclusion\n\nLe modele ResNet50 est **robuste**. \nIl detecte les vraies caracteristiques pathologiques dans les poumons et non les artefacts lies a l equipement medical.\n\n### Prochaine Etape\n\n- **06_GradCAM** : Visualiser les zones d'attention du modele pour confirmer qu'il regarde les bonnes regions.\n"
+    }
+  ],
+  "metrics": {
+    "total_images": {
+      "value": 21105,
+      "unit": "",
+      "description": "Images avec masques appliques",
+      "timestamp": "2025-12-06T21:32:59.394659"
+    },
+    "Mode": {
+      "value": "MASKED",
+      "unit": "",
+      "description": "Images masquees (poumons isoles)",
+      "timestamp": "2025-12-06T21:32:59.415306"
+    },
+    "accuracy_scenario_c": {
+      "value": "48.29",
+      "unit": "%",
+      "description": "Modele masque teste sur images brutes",
+      "timestamp": "2025-12-06T22:43:31.357490"
+    },
+    "f1_scenario_c": {
+      "value": "31.46",
+      "unit": "%",
+      "description": "F1-score scenario C",
+      "timestamp": "2025-12-06T22:43:31.361489"
+    },
+    "delta_scenario_c": {
+      "value": "-46.78",
+      "unit": "%",
+      "description": "Delta scenario C vs A",
+      "timestamp": "2025-12-06T22:43:31.362490"
+    },
+    "accuracy_test_masked": {
+      "value": 92.5142135186355,
+      "unit": "%",
+      "description": "",
+      "expected": null,
+      "tolerance": null,
+      "delta": null,
+      "status": "no_reference",
+      "within_tolerance": null,
+      "source": "",
+      "model": "RESNET50_MASKED",
+      "timestamp": "2025-12-06T22:43:31.725069"
+    },
+    "delta_mask": {
+      "value": -2.5584333543904023,
+      "unit": "%",
+      "description": "Resultat conforme aux attentes (-0.6% vs -2.0% attendu)",
+      "expected": -2.0,
+      "tolerance": 2.0,
+      "delta": -0.5584333543904023,
+      "status": "ok",
+      "within_tolerance": true,
+      "source": "Delta < 3% = modele detecte vraies pathologies (hypothese cle)",
+      "model": "RESNET50_MASKED",
+      "timestamp": "2025-12-06T22:43:31.726946"
+    },
+    "accuracy_test_brut": {
+      "value": "95.07",
+      "unit": "%",
+      "description": "Accuracy sur images brutes (reference)",
+      "timestamp": "2025-12-06T22:43:31.728461"
+    },
+    "f1_weighted": {
+      "value": "92.48",
+      "unit": "%",
+      "description": "",
+      "timestamp": "2025-12-06T22:43:31.730658"
+    },
+    "f1_macro": {
+      "value": "93.19",
+      "unit": "%",
+      "description": "",
+      "timestamp": "2025-12-06T22:43:31.732668"
+    }
+  },
+  "figures": [
+    {
+      "path": "figures\\05b_resnet50_masked\\validation_3_scenarios.png",
+      "title": "Validation 3 Scenarios ResNet50",
+      "description": "Comparaison des 3 scenarios d'entrainement/test"
+    },
+    {
+      "path": "figures\\05b_resnet50_masked\\validation_biais.png",
+      "title": "Validation Biais ResNet50",
+      "description": "Comparaison brut vs masque. Delta = -2.56% -> robuste"
+    }
+  ],
+  "comparisons": []
+}

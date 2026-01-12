@@ -1,0 +1,83 @@
+{
+  "notebook": "03b_ML_Classique_Masked",
+  "timestamp": "2025-12-02T15:09:15.768727",
+  "sections": [
+    {
+      "type": "text",
+      "title": "1.0 Introduction",
+      "content": "\n## Approche ML Classique - Images Masquees\n\nCette version applique les **masques pulmonaires** pour eliminer les artefacts d'equipement medical.\n\n### Objectif Validation Biais\n\nEn masquant les regions hors poumons, on s'assure que le modele apprend des **features pathologiques** et non des artefacts lies a l'equipement (marques, annotations, bords).\n\n### Comparaison Attendue\n\n- Si accuracy similaire (delta < 3%) : Le modele est **robuste**, il detecte les vraies pathologies\n- Si accuracy reduite significativement : Le modele utilisait des **artefacts** pour classifier\n\n### Pipeline\n\n1. Charger images et masques\n2. Appliquer masques : `X_masked = X * (M > 0)`\n3. Extraire features HOG + LBP + stats\n4. Entrainer RF et SVM\n5. Comparer avec version brute\n"
+    },
+    {
+      "type": "text",
+      "title": "9.0 Synthese",
+      "content": "\n## Synthese - ML Classique (Images Masquees)\n\n### Resultats Cles\n\n**Meilleur modele** : **SVM Linear** avec 72.55% d'accuracy sur images masquees.\n\n### Performances (Masked)\n\n| Modele | Test Accuracy | Test F1-score | Temps |\n|--------|---------------|---------------|-------|\n| Random Forest | 72.43% | 69.96% | 5.5s |\n| SVM Linear | 72.55% | 72.62% | 2741.8s |\n\n### Validation Biais\n\nComparer ces resultats avec 03a_ML_Classique (images brutes) :\n\n- **Delta < 3%** : Modele robuste, detecte les vraies pathologies\n- **Delta > 3%** : Le modele utilisait des artefacts d'equipement\n\n### Prochaines Etapes\n\n1. **04_CNN** : CNN from scratch\n2. **05_ResNet50** : Transfer Learning\n3. Appliquer la meme validation biais aux modeles Deep Learning\n"
+    }
+  ],
+  "metrics": {
+    "Total Images": {
+      "value": 21105,
+      "unit": "",
+      "description": "Images avec masques appliques",
+      "timestamp": "2025-12-02T15:10:27.087116"
+    },
+    "Mode": {
+      "value": "MASKED",
+      "unit": "",
+      "description": "Images masquees (poumons isoles)",
+      "timestamp": "2025-12-02T15:10:27.095643"
+    },
+    "Dimension Features": {
+      "value": 4073,
+      "unit": "",
+      "description": "Taille vecteur HOG+LBP+Stats",
+      "timestamp": "2025-12-02T15:10:27.808966"
+    },
+    "RF Test Accuracy (Masked)": {
+      "value": "72.43",
+      "unit": "%",
+      "description": "Accuracy RF sur images masquees",
+      "timestamp": "2025-12-02T15:10:37.170325"
+    },
+    "RF Test F1 (Masked)": {
+      "value": "69.96",
+      "unit": "%",
+      "description": "F1-score RF sur images masquees",
+      "timestamp": "2025-12-02T15:10:37.171503"
+    },
+    "SVM Test Accuracy (Masked)": {
+      "value": "72.55",
+      "unit": "%",
+      "description": "Accuracy SVM sur images masquees",
+      "timestamp": "2025-12-02T15:56:19.174185"
+    },
+    "SVM Test F1 (Masked)": {
+      "value": "72.62",
+      "unit": "%",
+      "description": "F1-score SVM sur images masquees",
+      "timestamp": "2025-12-02T15:56:19.176135"
+    }
+  },
+  "figures": [
+    {
+      "path": "figures\\03b_ml_classique_masked\\echantillons_masques.png",
+      "title": "Echantillons Masques",
+      "description": "Images avec masques pulmonaires appliques"
+    },
+    {
+      "path": "figures\\03b_ml_classique_masked\\rf_confusion_matrix_masked.png",
+      "title": "RF Confusion Matrix (Masked)",
+      "description": "Matrice de confusion RF sur images masquees"
+    },
+    {
+      "path": "figures\\03b_ml_classique_masked\\svm_confusion_matrix_masked.png",
+      "title": "SVM Confusion Matrix (Masked)",
+      "description": "Matrice de confusion SVM sur images masquees"
+    },
+    {
+      "path": "figures\\03b_ml_classique_masked\\comparaison_modeles_masked.png",
+      "title": "Comparaison ML Classique (Masked)",
+      "description": "Performances sur images masquees"
+    }
+  ],
+  "comparisons": []
+}

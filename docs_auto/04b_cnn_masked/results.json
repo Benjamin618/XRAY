@@ -1,0 +1,87 @@
+{
+  "notebook": "04b_CNN_Masked",
+  "timestamp": "2025-12-03T17:07:29.299194",
+  "sections": [
+    {
+      "type": "text",
+      "title": "1.0 Introduction",
+      "content": "\n## CNN Custom MASQUE - Validation Biais\n\nVerification que le CNN custom detecte les vraies pathologies et non les artefacts.\n\n### Methodologie\n- Images masquees (poumons isoles)\n- Architecture identique a 04_CNN\n- Comparaison Delta brut vs masque\n"
+    },
+    {
+      "type": "alert",
+      "title": "Validation Biais CNN",
+      "level": "error",
+      "message": "Delta = -13.30% -> biaise"
+    },
+    {
+      "type": "text",
+      "title": "8.0 Validation 3 Scenarios",
+      "content": "\n## Matrice de Validation Complete\n\n| Scenario | Apprentissage | Test | Accuracy | Delta vs A |\n|----------|---------------|------|----------|------------|\n| A | Brut | Brut | 80.89% | - |\n| B | Masque | Masque | 67.59% | -13.30% |\n| C | Masque | Brut | 23.63% | -57.26% |\n\n### Interpretation\n\n**Delta B-A = -13.30%** : BIAIS DETECTE - le modele utilisait des artefacts\n\n**Scenario C = 23.63%** : Le modele propre est completement perturbe par les artefacts (quasi-hasard)\n"
+    },
+    {
+      "type": "text",
+      "title": "9.0 Synthese",
+      "content": "\n## Synthese - Validation Biais CNN Custom\n\n### Resultats Cles\n\n- **Scenario A** (reference): 80.89%\n- **Scenario B** (poumons isoles): 67.59% (delta -13.30%)\n- **Scenario C** (generalisation): 23.63% (delta -57.26%)\n\n### Verdict\n\nBIAIS DETECTE - le modele utilisait des artefacts\n\n### Conclusion\n\nLe CNN Custom montre un biais significatif. Le scenario C (23.63%) proche du hasard (25%) \nconfirme que le modele entraine proprement ne peut pas generaliser aux images brutes car \nles artefacts qu'il n'a jamais vus perturbent completement sa prediction.\n"
+    }
+  ],
+  "metrics": {
+    "accuracy_test_masked": {
+      "value": 67.59317751105496,
+      "unit": "%",
+      "description": "",
+      "expected": null,
+      "tolerance": null,
+      "delta": null,
+      "status": "no_reference",
+      "within_tolerance": null,
+      "source": "",
+      "model": "CNN_CUSTOM_MASKED",
+      "timestamp": "2025-12-03T17:10:18.709574"
+    },
+    "delta_mask": {
+      "value": -13.297536323436503,
+      "unit": "%",
+      "description": "Resultat inferieur aux attentes (-11.3% vs -2.0% attendu)",
+      "expected": -2.0,
+      "tolerance": 3.0,
+      "delta": -11.297536323436503,
+      "status": "below",
+      "within_tolerance": false,
+      "source": "CNN devrait etre plus robuste que ML classique",
+      "model": "CNN_CUSTOM_MASKED",
+      "timestamp": "2025-12-03T17:10:18.717188"
+    },
+    "accuracy_test_brut": {
+      "value": "80.89",
+      "unit": "%",
+      "description": "",
+      "timestamp": "2025-12-03T17:10:18.719182"
+    },
+    "f1_weighted": {
+      "value": "68.79",
+      "unit": "%",
+      "description": "",
+      "timestamp": "2025-12-03T17:10:18.720117"
+    },
+    "accuracy_scenario_c": {
+      "value": "23.63",
+      "unit": "%",
+      "description": "Scenario C: Modele masque teste sur images brutes",
+      "timestamp": "2025-12-03T17:10:55.154492"
+    }
+  },
+  "figures": [
+    {
+      "path": "figures\\04b_cnn_masked\\validation_biais.png",
+      "title": "Validation Biais CNN",
+      "description": "Delta = -13.30%"
+    },
+    {
+      "path": "figures\\04b_cnn_masked\\validation_3_scenarios.png",
+      "title": "Validation 3 Scenarios CNN",
+      "description": "Comparaison A (brut), B (masque), C (generalisation)"
+    }
+  ],
+  "comparisons": [],
+  "completed_at": "2025-12-03T17:10:55.595850"
+}

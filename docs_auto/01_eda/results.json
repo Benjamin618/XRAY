@@ -1,0 +1,98 @@
+{
+  "notebook": "01_EDA",
+  "notebook_id": "01_eda",
+  "created_at": "2025-12-01T22:13:12.667399",
+  "updated_at": "2025-12-02T08:47:38.595479",
+  "sections": [
+    {
+      "type": "text",
+      "title": "1.0 Introduction",
+      "content": "## Dataset : COVID-19 Radiography Database\n\n**21,111 radiographies thoraciques** reparties en 4 classes :\n\n- **COVID-19** : Patients atteints du COVID-19\n- **Lung Opacity** : Opacites pulmonaires diverses\n- **Normal** : Radiographies saines\n- **Viral Pneumonia** : Pneumonie virale (non-COVID)\n\nSource: Kaggle - COVID-19 Radiography Database",
+      "description": "",
+      "timestamp": "2025-12-02T08:47:26.830780"
+    },
+    {
+      "type": "alert",
+      "title": "Desequilibre Notable",
+      "level": "warning",
+      "message": "Ratio 7.6:1 - Considerer class_weight='balanced'"
+    },
+    {
+      "type": "alert",
+      "title": "Dimensions differentes",
+      "level": "warning",
+      "message": "Images: {(299, 299)}, Masques: {(256, 256)}. Redimensionnement necessaire lors du preprocessing."
+    },
+    {
+      "type": "text",
+      "title": "9.0 Synthese",
+      "content": "## Synthese de l'Exploration des Donnees\n\n### Points Cles Identifies\n\n1. **Volume du dataset**\n   - Total : **21,111 images**\n   - 4 classes de pathologies pulmonaires\n\n2. **Desequilibre des classes**\n   - Classe majoritaire : **Normal** (10,191 images, 48.3%)\n   - Classe minoritaire : **Viral Pneumonia** (1,338 images, 6.3%)\n   - Ratio : **7.6:1**\n\n3. **Dimensions et format**\n   - Images en niveaux de gris (PNG)\n   - Masques pulmonaires disponibles\n\n---\n\n### Recommandations pour le Preprocessing\n\n1. **Gerer le desequilibre**\n   - Utiliser `class_weight='balanced'` dans les modeles\n   - Considerer data augmentation pour les classes minoritaires\n   - Stratified split pour preserver les proportions\n\n2. **Preprocessing des images**\n   - Normalisation : 0-255 vers 0-1\n   - Redimensionnement : 299x299 pour transfer learning\n   - Data augmentation : rotations, flips, zooms\n\n3. **Split du dataset**\n   - Train : 70%\n   - Validation : 15%\n   - Test : 15%\n   - **Stratifie** pour conserver les proportions\n\n---\n\n**Prochaine etape** : Notebook 02 - Preprocessing",
+      "description": "",
+      "timestamp": "2025-12-02T08:47:38.595479"
+    }
+  ],
+  "metrics": {
+    "Total Images": {
+      "value": 21111,
+      "unit": "Nombre total de radiographies dans le dataset",
+      "description": "",
+      "timestamp": "2025-12-02T08:47:26.831308"
+    },
+    "Ratio desequilibre": {
+      "value": 7.6,
+      "unit": "Rapport entre Normal et Viral Pneumonia",
+      "description": "",
+      "timestamp": "2025-12-02T08:47:26.850050"
+    }
+  },
+  "figures": [
+    {
+      "filename": "distribution_classes.png",
+      "path": "d:\\DataScientest\\X-Ray\\TFE - xRay\\mar25cds_x_ray\\notebooks\\dom\\TFE - V5\\outputs\\figures\\01_eda\\distribution_classes.png",
+      "relative_path": "outputs\\figures\\01_eda\\distribution_classes.png",
+      "title": "Distribution des Classes",
+      "description": "Repartition des images par categorie pathologique",
+      "timestamp": "2025-12-02T08:47:26.981515"
+    },
+    {
+      "filename": "echantillons_classes.png",
+      "path": "d:\\DataScientest\\X-Ray\\TFE - xRay\\mar25cds_x_ray\\notebooks\\dom\\TFE - V5\\outputs\\figures\\01_eda\\echantillons_classes.png",
+      "relative_path": "outputs\\figures\\01_eda\\echantillons_classes.png",
+      "title": "Echantillons par Classe",
+      "description": "Exemples representatifs de chaque categorie",
+      "timestamp": "2025-12-02T08:47:28.008257"
+    },
+    {
+      "filename": "masques_application.png",
+      "path": "d:\\DataScientest\\X-Ray\\TFE - xRay\\mar25cds_x_ray\\notebooks\\dom\\TFE - V5\\outputs\\figures\\01_eda\\masques_application.png",
+      "relative_path": "outputs\\figures\\01_eda\\masques_application.png",
+      "title": "Application des Masques",
+      "description": "Comparaison images brutes vs masquees pour isoler les poumons",
+      "timestamp": "2025-12-02T08:47:31.835061"
+    },
+    {
+      "filename": "distribution_intensites.png",
+      "path": "d:\\DataScientest\\X-Ray\\TFE - xRay\\mar25cds_x_ray\\notebooks\\dom\\TFE - V5\\outputs\\figures\\01_eda\\distribution_intensites.png",
+      "relative_path": "outputs\\figures\\01_eda\\distribution_intensites.png",
+      "title": "Distribution des Intensites",
+      "description": "Histogrammes des niveaux de gris par classe",
+      "timestamp": "2025-12-02T08:47:38.369031"
+    }
+  ],
+  "tables": [],
+  "alerts": [
+    {
+      "title": "Desequilibre Notable",
+      "level": "warning",
+      "message": "Ratio 7.6:1 - Considerer class_weight='balanced'",
+      "timestamp": "2025-12-02T08:47:26.851119"
+    },
+    {
+      "title": "Dimensions differentes",
+      "level": "warning",
+      "message": "Images: {(299, 299)}, Masques: {(256, 256)}. Redimensionnement necessaire lors du preprocessing.",
+      "timestamp": "2025-12-02T08:47:30.884065"
+    }
+  ],
+  "comparisons": []
+}

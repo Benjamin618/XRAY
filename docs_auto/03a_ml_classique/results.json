@@ -1,0 +1,108 @@
+{
+  "notebook": "03a_ML_Classique",
+  "timestamp": "2025-12-02T14:30:10.642098",
+  "sections": [
+    {
+      "type": "text",
+      "title": "1.0 Introduction",
+      "content": "\n## Approche ML Classique - Images Brutes\n\nAvant d'utiliser le Deep Learning, nous etablissons une **baseline** avec des algorithmes de Machine Learning traditionnels.\n\n### Objectifs\n\n1. **Extraction de features** manuelles (HOG, LBP, statistiques)\n2. **Random Forest** : Modele ensembliste robuste\n3. **SVM Linear** : Efficace en haute dimension\n4. **Comparaison** : Identifier la meilleure approche classique\n\n### Features Extraites\n\n- **HOG** (Histogram of Oriented Gradients) : Capture les contours et formes\n- **LBP** (Local Binary Patterns) : Texture locale\n- **Statistiques** : Moyenne, ecart-type, min, max, percentiles\n"
+    },
+    {
+      "type": "text",
+      "title": "9.0 Synthese",
+      "content": "\n## Synthese - ML Classique (Images Brutes)\n\n### Resultats Cles\n\n**Meilleur modele** : **SVM Linear** avec 80.95% d'accuracy.\n\n### Performances\n\n| Modele | Test Accuracy | Test F1-score | Temps |\n|--------|---------------|---------------|-------|\n| Random Forest | 79.03% | 78.41% | 9.6s |\n| SVM Linear | 80.95% | 80.96% | 1244.7s |\n\n### Observations\n\n1. **Features manuelles** : HOG + LBP + stats capturent bien l'information\n2. **Performances** : ~80% d'accuracy, baseline honorable\n3. **Rapidite** : Entrainement en secondes (vs heures pour DL)\n\n### Prochaines Etapes\n\n1. **03b** : Meme analyse sur images masquees (validation biais)\n2. **04** : CNN from scratch\n3. **05** : ResNet50 Transfer Learning\n"
+    }
+  ],
+  "metrics": {
+    "Total Images": {
+      "value": 21105,
+      "unit": "",
+      "description": "Nombre total d'images dans le dataset",
+      "timestamp": "2025-12-02T14:30:27.524653"
+    },
+    "Images Train": {
+      "value": 14773,
+      "unit": "",
+      "description": "Images pour l'entrainement (70%)",
+      "timestamp": "2025-12-02T14:30:27.525636"
+    },
+    "Images Test": {
+      "value": 3166,
+      "unit": "",
+      "description": "Images pour l'evaluation finale (15%)",
+      "timestamp": "2025-12-02T14:30:27.526635"
+    },
+    "Dimension Features": {
+      "value": 4073,
+      "unit": "",
+      "description": "Taille du vecteur HOG+LBP+Stats",
+      "timestamp": "2025-12-02T14:30:27.561135"
+    },
+    "RF Temps Entrainement": {
+      "value": "9.6",
+      "unit": "s",
+      "description": "Duree entrainement Random Forest",
+      "timestamp": "2025-12-02T14:38:42.995239"
+    },
+    "RF Val Accuracy": {
+      "value": "79.34",
+      "unit": "",
+      "description": "Accuracy sur validation set",
+      "timestamp": "2025-12-02T14:38:42.997239"
+    },
+    "RF Test Accuracy": {
+      "value": "79.03",
+      "unit": "",
+      "description": "Accuracy finale sur test set",
+      "timestamp": "2025-12-02T14:38:42.998240"
+    },
+    "RF Test F1": {
+      "value": "78.41",
+      "unit": "",
+      "description": "F1-score weighted sur test set",
+      "timestamp": "2025-12-02T14:38:42.999245"
+    },
+    "SVM Temps Entrainement": {
+      "value": "1244.7",
+      "unit": "s",
+      "description": "Duree entrainement SVM Linear",
+      "timestamp": "2025-12-02T14:59:27.911469"
+    },
+    "SVM Val Accuracy": {
+      "value": "80.67",
+      "unit": "",
+      "description": "Accuracy sur validation set",
+      "timestamp": "2025-12-02T14:59:27.912981"
+    },
+    "SVM Test Accuracy": {
+      "value": "80.95",
+      "unit": "",
+      "description": "Accuracy finale sur test set",
+      "timestamp": "2025-12-02T14:59:27.913988"
+    },
+    "SVM Test F1": {
+      "value": "80.96",
+      "unit": "",
+      "description": "F1-score weighted sur test set",
+      "timestamp": "2025-12-02T14:59:27.914986"
+    }
+  },
+  "figures": [
+    {
+      "path": "figures\\03a_ml_classique\\rf_confusion_matrix.png",
+      "title": "RF Confusion Matrix",
+      "description": "Matrice de confusion Random Forest sur images brutes"
+    },
+    {
+      "path": "figures\\03a_ml_classique\\svm_confusion_matrix.png",
+      "title": "SVM Confusion Matrix",
+      "description": "Matrice de confusion SVM sur images brutes"
+    },
+    {
+      "path": "figures\\03a_ml_classique\\comparaison_modeles.png",
+      "title": "Comparaison ML Classique",
+      "description": "Performances RF vs SVM sur images brutes"
+    }
+  ],
+  "comparisons": []
+}

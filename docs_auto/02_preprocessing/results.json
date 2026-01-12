@@ -1,0 +1,131 @@
+{
+  "notebook": "02_Preprocessing",
+  "notebook_id": "02_preprocessing",
+  "created_at": "2025-12-01T23:04:12.590639",
+  "updated_at": "2025-12-02T13:16:36.273964",
+  "sections": [
+    {
+      "type": "alert",
+      "title": "Images sans masque",
+      "level": "warning",
+      "message": "6 images exclues car sans masque correspondant. Appariement par nom de fichier utilise pour garantir coherence."
+    },
+    {
+      "type": "text",
+      "title": "2.0 Appariement",
+      "content": "## Verification Appariement Images/Masques\n\n### Methode\n\nChaque image est appariee a son masque par **nom de fichier identique**.\nCette methode garantit que l'image `COVID-123.png` est associee au masque `COVID-123.png`.\n\n### Resultats\n\n| Classe | Images | Masques | Paires Valides | Exclues |\n|--------|--------|---------|----------------|----------|\n| COVID | 3570 | 3564 | 3564 | 6 |\n| Lung_Opacity | 6012 | 6012 | 6012 | 0 |\n| Normal | 10191 | 10191 | 10191 | 0 |\n| Viral Pneumonia | 1338 | 1338 | 1338 | 0 |\n\n**Total paires valides** : 21105\n\n### Importance\n\nUn mauvais appariement causerait des masques appliques sur les mauvaises images,\nrendant la validation biais completement invalide.",
+      "description": "",
+      "timestamp": "2025-12-02T13:00:59.244882"
+    },
+    {
+      "type": "text",
+      "title": "3.0 Dimensions",
+      "content": "## Dimensions Initiales\n\n- Images : 299 x 299\n- Masques : 256 x 256\n- Cible : 299 x 299\n\nAction : Redimensionnement des masques necessaire (INTER_NEAREST pour preserver binarite)",
+      "description": "",
+      "timestamp": "2025-12-02T13:01:00.555468"
+    },
+    {
+      "type": "alert",
+      "title": "Dimensions differentes",
+      "level": "warning",
+      "message": "Images (299, 299) vs Masques (256, 256) - Redimensionnement INTER_NEAREST"
+    },
+    {
+      "type": "alert",
+      "title": "Desequilibre Notable",
+      "level": "warning",
+      "message": "Ratio 7.6:1 - Considerer class_weight='balanced'"
+    },
+    {
+      "type": "text",
+      "title": "9.0 Synthese",
+      "content": "## Synthese du Preprocessing\n\n### Appariement Images-Masques (CRITIQUE)\n\n- **Methode** : Matching par nom de fichier identique\n- **Paires valides** : 21,105\n- **Images exclues** : 6 (sans masque correspondant)\n\n### Transformations Appliquees\n\n1. **Uniformisation** : Toutes les images en 2D (299x299)\n2. **Normalisation** : Valeurs 0-255 vers 0-1\n3. **Binarisation** : Masques convertis en 0 ou 1\n4. **Split stratifie** : 14,773 / 3,166 / 3,166\n5. **Class weights** : Calcules pour equilibrer l'entrainement\n\n### Donnees Sauvegardees\n\n**Fichier** : `data/processed/dataset_preprocessed.npz` (1551.0 MB)\n\n**Contenu** :\n- X_train, X_val, X_test : Images normalisees\n- M_train, M_val, M_test : Masques binarises\n- y_train, y_val, y_test : Labels\n- class_names : Noms des classes\n- class_weights : Poids pour l'entrainement\n\n### Prochaine Etape\n\nNotebook 03a : Machine Learning Classique (Random Forest, SVM) - Images Brutes\nNotebook 03b : Machine Learning Classique - Images Masquees (Validation Biais)",
+      "description": "",
+      "timestamp": "2025-12-02T13:16:36.273964"
+    }
+  ],
+  "metrics": {
+    "Paires Images-Masques": {
+      "value": 21105,
+      "unit": "",
+      "description": "Nombre de paires image/masque validees",
+      "timestamp": "2025-12-02T13:00:59.241079"
+    },
+    "COVID - Images sans masque": {
+      "value": 6,
+      "unit": "",
+      "description": "Images COVID exclues (pas de masque)",
+      "timestamp": "2025-12-02T13:00:59.243876"
+    },
+    "Images Traitees": {
+      "value": 21105,
+      "unit": "",
+      "description": "Nombre d'images apres preprocessing",
+      "timestamp": "2025-12-02T13:11:15.038660"
+    },
+    "Split Train": {
+      "value": "14,773",
+      "unit": "",
+      "description": "",
+      "timestamp": "2025-12-02T13:11:30.269387"
+    },
+    "Split Val": {
+      "value": "3,166",
+      "unit": "",
+      "description": "",
+      "timestamp": "2025-12-02T13:11:30.289703"
+    },
+    "Split Test": {
+      "value": "3,166",
+      "unit": "",
+      "description": "",
+      "timestamp": "2025-12-02T13:11:30.290701"
+    },
+    "Fichier": {
+      "value": "1551.0 MB",
+      "unit": "",
+      "description": "Taille du fichier preprocessed",
+      "timestamp": "2025-12-02T13:16:06.784525"
+    }
+  },
+  "figures": [
+    {
+      "filename": "verification_appariement.png",
+      "path": "d:\\DataScientest\\X-Ray\\TFE - xRay\\mar25cds_x_ray\\notebooks\\dom\\TFE - V5\\outputs\\figures\\02_preprocessing\\verification_appariement.png",
+      "relative_path": "outputs\\figures\\02_preprocessing\\verification_appariement.png",
+      "title": "Verification Appariement",
+      "description": "Verification visuelle que chaque masque correspond a son image",
+      "timestamp": "2025-12-02T13:01:00.116406"
+    },
+    {
+      "filename": "class_weights.png",
+      "path": "d:\\DataScientest\\X-Ray\\TFE - xRay\\mar25cds_x_ray\\notebooks\\dom\\TFE - V5\\outputs\\figures\\02_preprocessing\\class_weights.png",
+      "relative_path": "outputs\\figures\\02_preprocessing\\class_weights.png",
+      "title": "Class Weights",
+      "description": "Poids pour compenser le desequilibre des classes",
+      "timestamp": "2025-12-02T13:11:31.841711"
+    }
+  ],
+  "tables": [],
+  "alerts": [
+    {
+      "title": "Images sans masque",
+      "level": "warning",
+      "message": "6 images exclues car sans masque correspondant. Appariement par nom de fichier utilise pour garantir coherence.",
+      "timestamp": "2025-12-02T13:00:59.243370"
+    },
+    {
+      "title": "Dimensions differentes",
+      "level": "warning",
+      "message": "Images (299, 299) vs Masques (256, 256) - Redimensionnement INTER_NEAREST",
+      "timestamp": "2025-12-02T13:01:00.557469"
+    },
+    {
+      "title": "Desequilibre Notable",
+      "level": "warning",
+      "message": "Ratio 7.6:1 - Considerer class_weight='balanced'",
+      "timestamp": "2025-12-02T13:11:31.897890"
+    }
+  ],
+  "comparisons": []
+}

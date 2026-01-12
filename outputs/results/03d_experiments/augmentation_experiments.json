@@ -1,0 +1,104 @@
+{
+  "timestamp": "2025-12-05T18:10:27.397819",
+  "config": {
+    "n_epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "subsample_train": 2000,
+    "subsample_val": 500
+  },
+  "experiments": [
+    {
+      "name": "Baseline (sans augmentation)",
+      "params": null,
+      "best_val_acc": 89.2,
+      "final_train_acc": 99.5,
+      "overfit_gap": 10.299999999999997,
+      "time_seconds": 954.9553868770599
+    },
+    {
+      "name": "CLAHE (clip=2.0)",
+      "params": {
+        "clahe_clip": 2.0
+      },
+      "best_val_acc": 90.2,
+      "final_train_acc": 99.6,
+      "overfit_gap": 10.399999999999991,
+      "time_seconds": 688.9247043132782
+    },
+    {
+      "name": "CLAHE (clip=3.0)",
+      "params": {
+        "clahe_clip": 3.0
+      },
+      "best_val_acc": 91.8,
+      "final_train_acc": 99.15,
+      "overfit_gap": 10.75,
+      "time_seconds": 511.0825810432434
+    },
+    {
+      "name": "Rotation \u00b110\u00b0",
+      "params": {
+        "rotation_range": 10
+      },
+      "best_val_acc": 90.8,
+      "final_train_acc": 98.55000000000001,
+      "overfit_gap": 11.550000000000011,
+      "time_seconds": 571.1644556522369
+    },
+    {
+      "name": "Zoom \u00b110%",
+      "params": {
+        "zoom_range": [
+          0.9,
+          1.1
+        ]
+      },
+      "best_val_acc": 91.4,
+      "final_train_acc": 99.3,
+      "overfit_gap": 7.8999999999999915,
+      "time_seconds": 114.95515751838684
+    },
+    {
+      "name": "Translation \u00b15%",
+      "params": {
+        "shift_range": 0.05
+      },
+      "best_val_acc": 91.0,
+      "final_train_acc": 97.65,
+      "overfit_gap": 9.450000000000003,
+      "time_seconds": 108.44833779335022
+    },
+    {
+      "name": "Luminosit\u00e9 \u00b110%",
+      "params": {
+        "brightness_range": 0.1
+      },
+      "best_val_acc": 91.2,
+      "final_train_acc": 99.6,
+      "overfit_gap": 14.399999999999991,
+      "time_seconds": 74.9467761516571
+    },
+    {
+      "name": "Contraste \u00b120%",
+      "params": {
+        "contrast_range": 0.2
+      },
+      "best_val_acc": 90.8,
+      "final_train_acc": 99.6,
+      "overfit_gap": 8.799999999999997,
+      "time_seconds": 77.31738686561584
+    }
+  ],
+  "recommended_params": {
+    "clahe_clip": 2.0,
+    "zoom_range": [
+      0.9,
+      1.1
+    ],
+    "brightness_range": 0.1,
+    "shift_range": 0.05,
+    "rotation_range": 10,
+    "contrast_range": 0.2
+  }
+}
