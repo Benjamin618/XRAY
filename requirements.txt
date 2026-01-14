@@ -31,9 +31,9 @@ scikit-image>=0.21.0
 # Note: Pour GPU NVIDIA, installer avec:
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
 # Pour CPU seulement:
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-torch>=2.0.0
-torchvision>=0.15.0
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch==2.2.2
+torchvision==0.17.2
 
 # ------------------------------------------------------------------------------
 # Image Processing
